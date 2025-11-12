@@ -1,0 +1,10 @@
+{% extends "base.html %"}
+{% block contenido %}
+<h2>Nuevo producto</h2>
+<form method="post" action="{{ url_for ('productos.crear')}}">
+    <label>Nombre</label><input name="nombre" required>
+    <label>Precio</label><input type="number" name="precio" step="0.01" required>
+    <label>Stock</label><input type="number" name="stock" step="1" min="0" required>
+    <button class="btn" type="submit">Guardar</button>
+</form>
+{% endblock %}

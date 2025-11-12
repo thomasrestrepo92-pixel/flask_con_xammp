@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang = "es">
+<head>
+    <meta charset = "UTF-8">
+    <meta name = "viewport" content = "width = device-width, initial-scale = 1.0">
+    <title> {% block titulo %} CRUD productos {% endblock %}</title>
+    <link rel = "stylesheet" href = "{{ url_for('static', filename = 'styles.css') }}">
+</head>
+<body>
+<header>
+    <h1> Inventario</h1>
+    <nav><a class = "btn" href = "{{url_for('productos.lista') }}">Productos</a></nav>
+</header>
+<main>
+    {% with messages = get_flashed_messages(with_categories = True) %}
+      {% if messages %}
+        <div class = "flash-container">
+            {% for cat, msg in messages %}
+              <div class = "flash {{ cat }}">{{ msg }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+   {% endwhith %}
+   {% block contenido %}{% endblock %}
+</main>
+</body>
+</html>
